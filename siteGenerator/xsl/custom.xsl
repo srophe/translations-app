@@ -7,7 +7,7 @@
     
     <!-- Divs, sections etc -->
     <xsl:template match="t:ab">
-        <div class="row tei-p tei-ab">
+        <div class="row tei-p tei-ab" xmlns="http://www.w3.org/1999/xhtml">
             <div class="col-md-1"><xsl:if test="@xml:id"><xsl:attribute name="id"><xsl:value-of select="concat('ab',@xml:id)"/></xsl:attribute></xsl:if>
                 <span class="ab-number inline"><xsl:if test="@n"><xsl:value-of select="@n"/></xsl:if></span>
             </div>
@@ -22,7 +22,7 @@
     <xsl:template match="t:div">
         <xsl:choose>
             <xsl:when test="@n">
-                <div class="row">
+                <div class="row" xmlns="http://www.w3.org/1999/xhtml">
                     <div class="col-md-1"><xsl:if test="@xml:id"><xsl:attribute name="id"><xsl:value-of select="concat('ab',@xml:id)"/></xsl:attribute></xsl:if>
                         <span class="ab-number inline"><xsl:if test="@n"><xsl:value-of select="@n"/></xsl:if></span>
                     </div>
@@ -34,46 +34,14 @@
                 </div>
             </xsl:when>
             <xsl:otherwise>
-                <div class="tei-div {if(@type) then @type else()}">
+                <div class="tei-div {if(@type) then @type else()}" xmlns="http://www.w3.org/1999/xhtml">
                     <xsl:if test="@xml:id"><xsl:attribute name="id"><xsl:value-of select="@xml:id"/></xsl:attribute></xsl:if>
                     <xsl:apply-templates/>
                 </div>
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
-    <!-- Page breaks -->
-    <!-- <pb type="vol" n="231"/><pb type="running" rend="brackets" n="231"/> -->
-    <xsl:template match="t:pb">
-        <span>
-            <xsl:attribute name="class">
-                <xsl:value-of select="concat('tei-pb',if(@type) then concat(' pb-type-',@type) else (), if(@rend) then concat(' pb-rend-',@rend) else ())"/>
-            </xsl:attribute>
-            <xsl:if test="@xml:id"><xsl:attribute name="id"><xsl:value-of select="concat('pb',@xml:id)"/></xsl:attribute></xsl:if>
-            <xsl:if test="@n"><xsl:value-of select="@n"/></xsl:if>
-            <xsl:apply-templates/>
-        </span>
-    </xsl:template>
     
-    <!-- Entities -->
-    <xsl:template match="t:placeName | t:persName">
-        <span class="tei_{local-name()}">
-            <xsl:choose>
-                <xsl:when test="@ref">
-                    <a href="{@ref}"><xsl:apply-templates/></a>
-                </xsl:when>
-                <xsl:otherwise><xsl:apply-templates/></xsl:otherwise>
-            </xsl:choose>
-        </span>
-    </xsl:template>
-    
-    <xsl:template match="t:ptr">
-        <xsl:choose>
-            <xsl:when test="@type='noteAnchor'">
-                <a id="{@xml:id}" href="{@target}" class="link_ptr noteAnchor"><xsl:value-of select="@n"/></a>
-            </xsl:when>
-            <xsl:otherwise><xsl:apply-templates select="self::*"/></xsl:otherwise>
-        </xsl:choose>
-    </xsl:template>
     <!-- Notes -->
     <!-- Notes as popups 
     <xsl:template match="t:noteGrp">
@@ -86,17 +54,17 @@
     -->
     <!-- Notes at bottom of page -->
     <xsl:template match="t:noteGrp">
-        <h3>Notes</h3>
+        <h3 xmlns="http://www.w3.org/1999/xhtml">Notes</h3>
         <xsl:choose>
             <xsl:when test="t:note/@n">
-                <ol class="noteGrp">
+                <ol class="noteGrp" xmlns="http://www.w3.org/1999/xhtml">
                     <xsl:for-each select="t:note">
                         <li><xsl:apply-templates select="."/></li>
                     </xsl:for-each>
                 </ol>
             </xsl:when>
             <xsl:otherwise>
-                <ul class="noteGrp">
+                <ul class="noteGrp" xmlns="http://www.w3.org/1999/xhtml">
                     <xsl:for-each select="t:note">
                         <li><xsl:apply-templates select="."/></li>
                     </xsl:for-each>
@@ -105,4 +73,48 @@
         </xsl:choose>
     </xsl:template>
     
+    <!-- Page breaks -->
+    <!-- <pb type="vol" n="231"/><pb type="running" rend="brackets" n="231"/> -->
+    <xsl:template match="t:pb">
+        <span xmlns="http://www.w3.org/1999/xhtml">
+            <xsl:attribute name="class">
+                <xsl:value-of select="concat('tei-pb',if(@type) then concat(' pb-type-',@type) else (), if(@rend) then concat(' pb-rend-',@rend) else ())"/>
+            </xsl:attribute>
+            <xsl:if test="@xml:id"><xsl:attribute name="id"><xsl:value-of select="concat('pb',@xml:id)"/></xsl:attribute></xsl:if>
+            <xsl:if test="@n"><xsl:value-of select="@n"/></xsl:if>
+            <xsl:apply-templates/>
+        </span>
+    </xsl:template>
+    
+    <!-- Entities -->
+    <xsl:template match="t:placeName | t:persName">
+        <span class="tei_{local-name()}" xmlns="http://www.w3.org/1999/xhtml">
+            <xsl:choose>
+                <xsl:when test="@ref">
+                    <a href="{@ref}"><xsl:apply-templates/></a>
+                </xsl:when>
+                <xsl:otherwise><xsl:apply-templates/></xsl:otherwise>
+            </xsl:choose>
+        </span>
+    </xsl:template>
+    
+    <xsl:template match="t:ptr">
+        <xsl:choose>
+            <xsl:when test="@type='noteAnchor'">
+                <a id="{@xml:id}" href="{@target}" class="link_ptr noteAnchor" xmlns="http://www.w3.org/1999/xhtml"><xsl:value-of select="@n"/></a>
+            </xsl:when>
+            <xsl:otherwise><xsl:apply-templates select="self::*"/></xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+   
+    <xsl:template match="t:quote">
+        <xsl:choose>
+            <xsl:when test="parent::t:quote">
+                <span xmlns="http://www.w3.org/1999/xhtml" class="tei-quote tei-quote-nested"><xsl:apply-templates/></span>
+            </xsl:when>
+            <xsl:otherwise>
+                <span xmlns="http://www.w3.org/1999/xhtml" class="tei-quote"><xsl:apply-templates/></span>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
 </xsl:stylesheet>

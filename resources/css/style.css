@@ -156,10 +156,11 @@ div.toggle-buttons .toggle-label {font-size: 1em; font-weight:600}
 .italics{font-style: italic;}
 .tei-div {display:block; margin-bottom:1em;}
 .ab-number {}
-.singleQuotes::before{content: '‘';}
-.singleQuotes::after{content: '’';}
-.doubleQuotes::before {content: '“';}
-.doubleQuotes::after {content: '”';}
+.singleQuotes::before, .tei-quote::before{content: '‘';}
+.singleQuotes::after, .tei-quote::after{content: '’';}
+.doubleQuotes::before, .tei-quote-nested::before {content: '“';}
+.doubleQuotes::after, .tei-quote-nested::after {content: '”';}
+
 /* Language */
 :lang(la){font-style: italic;}
 
