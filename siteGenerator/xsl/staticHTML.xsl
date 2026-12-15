@@ -552,10 +552,12 @@
                                     </xsl:when>
                                     <xsl:otherwise><xsl:attribute name="class">col-md-8</xsl:attribute></xsl:otherwise>
                                 </xsl:choose>
-                                <xsl:apply-templates select="$nodes/descendant::t:teiHeader">
+                                <xsl:call-template name="titleDisplay">
+                                    <xsl:with-param name="nodes" select="$nodes/descendant::t:teiHeader"/>
                                     <xsl:with-param name="collection" select="$collection"/>
                                     <xsl:with-param name="idno" select="$idno"/>
-                                </xsl:apply-templates>
+                                </xsl:call-template>
+                                <hr/>
                                 <br/>
                                 <xsl:apply-templates select="$nodes/descendant::t:text">
                                     <xsl:with-param name="collection" select="$collection"/>
