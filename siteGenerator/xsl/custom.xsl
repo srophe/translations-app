@@ -117,4 +117,25 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
+
+    <!-- Named templates -->
+    <xsl:template name="titleDisplay">
+        <xsl:param name="nodes"/>
+        <xsl:param name="collection"/>
+        <xsl:param name="idno"/>
+        <h1><xsl:apply-templates select="$nodes/descendant::t:titleStmt/t:title[1]"/></h1>
+        <hr/>
+        <xsl:if test="$nodes/descendant::t:notesStmt/t:relatedItem[@type='previous'] or $nodes/descendant::t:notesStmt/t:relatedItem[@type='next']">
+            <xsl:if test="$nodes/descendant::t:notesStmt/t:relatedItem[@type='previous']">
+                <a href="{$nodes/descendant::t:notesStmt/t:relatedItem[@type='previous']/t:ptr/@target}" title="pervious"><span class="glyphicon glyphicon-backward" aria-hidden="true"></span></a>
+            </xsl:if>
+            <xsl:text> </xsl:text>
+            <a href="{$nodes/descendant::t:titleStmt/t:title[@level='s']/@ref}"><xsl:value-of select="$nodes/descendant::t:titleStmt/t:title[@level='s']"/></a> 
+            <xsl:text> </xsl:text>
+            <xsl:if test="$nodes/descendant::t:notesStmt/t:relatedItem[@type='next']">
+                <a href="{$nodes/descendant::t:notesStmt/t:relatedItem[@type='next']/t:ptr/@target}" title="next"><span class="glyphicon glyphicon-forward" aria-hidden="true"></span></a>
+            </xsl:if>
+        </xsl:if>
+        
+    </xsl:template>
 </xsl:stylesheet>
