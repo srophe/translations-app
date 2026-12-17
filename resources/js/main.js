@@ -3,24 +3,34 @@ $(document).ready(function () {
     
     
     //Show hide footnotes
-    $('html').click(function () {
-        $('#footnoteDisplay').hide();
-        $('#footnoteDisplay div.content').empty();
-    })
-    
-    $('.footnote-ref a').click(function (e) {
+    $('.footnote-ref').on({
+        mouseover: function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            var link = $(this);
+            var href = $(this).attr('href');
+            var noteID = $(this).data("note");
+            $('#' + noteID).css('display', 'block');
+        },
+        mouseout: function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            var link = $(this);
+            var href = $(this).attr('href');
+            var noteID = $(this).data("note");
+            $('#' + noteID).css('display', 'none');
+        }   
+    });
+    /* 
+    $('.footnote-ref').hover(function (e) {
         e.stopPropagation();
         e.preventDefault();
         var link = $(this);
         var href = $(this).attr('href');
-        var content = $(href).html()
-        $('#footnoteDisplay').css('display', 'block');
-        $('#footnoteDisplay').css({
-            'top': e.pageY -50, 'left': e.pageX + 25, 'position': 'absolute'
-        });
-        $('#footnoteDisplay div.content').html(content);
+        var noteID = $(this).data("note");
+        $('#' + noteID).css('display', 'block');
     });
-    
+    */
     //Toggle
     $('input.toggleDisplay').click(function () {
         var display = $(this).data("element");
