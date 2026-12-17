@@ -72,7 +72,9 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
-    
+    <xsl:template match="t:note" mode="popup">
+        <xsl:apply-templates/>
+    </xsl:template>
     <!-- Page breaks -->
     <!-- <pb type="vol" n="231"/><pb type="running" rend="brackets" n="231"/> -->
     <xsl:template match="t:pb">
@@ -99,9 +101,15 @@
     </xsl:template>
     
     <xsl:template match="t:ptr">
+        <!-- <ptr type="noteAnchor" xml:id="a3" target="#n3" n="3"/>
+        
+        -->
         <xsl:choose>
             <xsl:when test="@type='noteAnchor'">
-                <a id="{@xml:id}" href="{@target}" class="link_ptr noteAnchor" xmlns="http://www.w3.org/1999/xhtml"><xsl:value-of select="@n"/></a>
+                <xsl:variable name="noteID" select="replace(@target,'#','')"/>
+                <span class="footnote-wrapper">
+                    <a id="{@xml:id}" href="{@target}" data-note="footnote-{$noteID}" class="footnote-ref link_ptr noteAnchor" xmlns="http://www.w3.org/1999/xhtml"><xsl:value-of select="@n"/></a><xsl:if test="ancestor::t:TEI/descendant::t:note[@xml:id = $noteID]"><span class="footnote-display" id="footnote-{$noteID}" xmlns="http://www.w3.org/1999/xhtml"><xsl:apply-templates select="ancestor::t:TEI/descendant::t:note[@xml:id = $noteID]" mode="popup"></xsl:apply-templates></span></xsl:if>
+                </span>
             </xsl:when>
             <xsl:otherwise><xsl:apply-templates select="self::*"/></xsl:otherwise>
         </xsl:choose>
